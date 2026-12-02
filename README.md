@@ -1,26 +1,27 @@
 # Business Analytics Reports with SQL
 
-> **Summary:** Third project in my SQL series, built on the sales data warehouse from my [SQL Data Warehouse project](#) and the [EDA project](#). I used advanced SQL to track sales trends, measure performance, segment customers and products, and package the results into two reusable business reports (customers and products).
+**Summary:** Third project in my SQL series, built on the sales data warehouse from my [SQL Data Warehouse project](https://github.com/danielsnhr/data_warehouse) and the [EDA project](https://github.com/danielsnhr/EDA). I used advanced SQL to track sales trends, measure performance, segment customers and products, and package the results into two reusable business reports (customers and products).
 
 **Tools:** SQL Server, T-SQL | **Data:** Gold layer star schema (customers, products, sales) | **Skills:** window functions, CTEs, subqueries, CASE WHEN, views
 
 ## Repository structure
 
 ```
-├── README.md
-├── analytics_roadmap.PNG
 ├── 01_datasets/
 │   ├── gold.dim_customers
 │   ├── gold.dim_products
 │   └── gold.fact_sales
 └── 02_scripts/
-    ├── 01_change_over_time_analysis.sql
-    ├── 02_cumulative_analysis.sql
-    ├── 03_performance_analysis.sql
-    ├── 04_part_to_whole_analysis.sql
-    ├── 05_data_segmentation.sql
-    ├── 06_report_customers.sql
-    └── 07_report_products.sql
+    ├── 07_change_over_time_analysis.sql
+    ├── 08_cumulative_analysis.sql
+    ├── 09_performance_analysis.sql
+    ├── 10_part_to_whole_analysis.sql
+    ├── 11_data_segmentation.sql
+    ├── 12_report_customers.sql
+    └── 13_report_products.sql
+├── README.md
+├── analytics_roadmap.png
+├── data_analysis_combined.png
 ```
 
 ## Quick navigation
@@ -49,7 +50,7 @@
 
 ## The data
 
-Three tables from the warehouse Gold layer (see the [data model](#)):
+Three tables from the warehouse Gold layer (see the [data model](https://github.com/danielsnhr/Business-Analytics-Project/blob/main/data_model.png)):
 
 | Table | Type | Contains |
 |---|---|---|
@@ -109,8 +110,8 @@ Both reports guard against division by zero, so a customer or product active for
 
 ## Project series
 
-1. [SQL Data Warehouse](#): built the data foundation (Bronze, Silver, Gold)
-2. [Exploratory Data Analysis (EDA) with SQL](#): explored and profiled the data
+1. [SQL Data Warehouse](https://github.com/danielsnhr/data_warehouse): built the data foundation (Bronze, Silver, Gold)
+2. [Exploratory Data Analysis (EDA) with SQL](https://github.com/danielsnhr/EDA): explored and profiled the data
 3. **Business Analytics Reports with SQL** (this project): advanced analysis and reusable reports
 
 [↑ Back to menu](#quick-navigation)
