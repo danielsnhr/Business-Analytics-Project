@@ -1,0 +1,116 @@
+# Business Analytics Reports with SQL
+
+> **Summary:** Third project in my SQL series, built on the sales data warehouse from my [SQL Data Warehouse project](#) and the [EDA project](#). I used advanced SQL to track sales trends, measure performance, segment customers and products, and package the results into two reusable business reports (customers and products).
+
+**Tools:** SQL Server, T-SQL | **Data:** Gold layer star schema (customers, products, sales) | **Skills:** window functions, CTEs, subqueries, CASE WHEN, views
+
+## Repository structure
+
+```
+├── README.md
+├── analytics_roadmap.PNG
+├── 01_datasets/
+│   ├── gold.dim_customers
+│   ├── gold.dim_products
+│   └── gold.fact_sales
+└── 02_scripts/
+    ├── 01_change_over_time_analysis.sql
+    ├── 02_cumulative_analysis.sql
+    ├── 03_performance_analysis.sql
+    ├── 04_part_to_whole_analysis.sql
+    ├── 05_data_segmentation.sql
+    ├── 06_report_customers.sql
+    └── 07_report_products.sql
+```
+
+## Quick navigation
+
+| Section | What you'll find |
+|---|---|
+| [Business questions answered](#business-questions-answered) | The questions this project answers |
+| [The data](#the-data) | The three tables used |
+| [Analysis techniques](#analysis-techniques) | Five analyses and the SQL used |
+| [Final reports](#final-reports) | The customer and product reports |
+| [Key findings](#key-findings) | Results and business insights |
+| [Project series](#project-series) | How this fits with the other two projects |
+
+---
+
+## Business questions answered
+
+- How are sales, customers and quantities changing over time? Is there seasonality?
+- Is the business growing? How do running totals evolve?
+- Which products are above or below their average, and up or down versus last year?
+- Which categories contribute most to total sales?
+- Who are our best customers, and how are customers and products grouped?
+- What does a complete 360° view of each customer and each product look like?
+
+[↑ Back to menu](#quick-navigation)
+
+## The data
+
+Three tables from the warehouse Gold layer (see the [data model](#)):
+
+| Table | Type | Contains |
+|---|---|---|
+| `gold.dim_customers` | Dimension | Customer name, country, gender, marital status, birth date |
+| `gold.dim_products` | Dimension | Product name, category, subcategory, cost, product line |
+| `gold.fact_sales` | Fact | Orders: dates, sales amount, quantity, price |
+
+[↑ Back to menu](#quick-navigation)
+
+## Analysis techniques
+
+| # | Analysis | Business question | SQL used |
+|---|---|---|---|
+| 1 | Change over time | How do sales, customers and quantity trend by year and month? | `YEAR`, `MONTH`, `DATETRUNC`, `FORMAT`, `GROUP BY` |
+| 2 | Cumulative | Is the business growing? What is the running total and moving average? | `SUM() OVER`, `AVG() OVER`, subqueries |
+| 3 | Performance | How does each product compare with its average and with the previous year? | `AVG() OVER`, `LAG()`, CTEs, `CASE WHEN` |
+| 4 | Part-to-whole | Which categories contribute most to total sales? | `SUM() OVER ()`, CTEs, `ROUND`, `CAST` |
+| 5 | Segmentation | How can customers and products be grouped by behavior or cost? | `CASE WHEN`, `DATEDIFF`, CTEs, subqueries |
+
+[↑ Back to menu](#quick-navigation)
+
+## Final reports
+
+The last two scripts combine all the analyses into SQL views that analysts can query directly or connect to Power BI or Tableau. Each report is built in three steps: base query, aggregations, final results.
+
+### Customer report (`gold.report_customers`)
+
+| Part | Content |
+|---|---|
+| Details | Customer name, age |
+| Segments | **VIP** (12+ months of history, spend over 5,000), **Regular** (12+ months, spend up to 5,000), **New** (under 12 months); age groups |
+| Aggregations | Total orders, sales, quantity, products, last order date, lifespan in months |
+| KPIs | Recency (months since last order), average order value, average monthly spend |
+
+### Product report (`gold.report_products`)
+
+| Part | Content |
+|---|---|
+| Details | Product name, category, subcategory, cost |
+| Segments | **High**, **Mid-range** and **Low** performers by total sales |
+| Aggregations | Total orders, customers, sales, quantity, lifespan, last sale date |
+| KPIs | Recency, average selling price, average order revenue, average monthly revenue |
+
+Both reports guard against division by zero, so a customer or product active for only one month still gets a valid average.
+
+[↑ Back to menu](#quick-navigation)
+
+## Key findings
+
+- **Seasonality:** December is the strongest month for sales and February the weakest
+- **Yearly trend:** 2013 is the best full year; the 2014 drop is misleading because the data only covers January 2014
+- **Category dependence:** Bikes generate about 69% of total sales, while Accessories and Clothing are minor contributors. Relying on one category is a business risk
+- **Customer segments:** about 14,000 New, about 2,000 Regular and about 1,650 VIP customers
+- **Product costs:** most products cost under 100, and the fewest cost over 1,000
+
+[↑ Back to menu](#quick-navigation)
+
+## Project series
+
+1. [SQL Data Warehouse](#): built the data foundation (Bronze, Silver, Gold)
+2. [Exploratory Data Analysis (EDA) with SQL](#): explored and profiled the data
+3. **Business Analytics Reports with SQL** (this project): advanced analysis and reusable reports
+
+[↑ Back to menu](#quick-navigation)
