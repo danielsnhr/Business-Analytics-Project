@@ -22,6 +22,7 @@
 ├── README.md
 ├── analytics_roadmap.png
 ├── data_analysis_combined.png
+├── data_model.png
 ```
 
 ## Quick navigation
