@@ -30,16 +30,16 @@
 
 | Section | What you'll find |
 |---|---|
-| [Final reports](#final-reports) | The customer and product reports |
-| [Business questions answered](#business-questions-answered) | The questions this project answers |
-| [Key findings](#key-findings) | Results and business insights |
-| [The data](#the-data) | The three tables used |
-| [Analysis techniques](#analysis-techniques) | Five analyses and the SQL used |
-| [Reporting and reusability](#reporting-and-reusability) | Who can use this tables and where |
-| [Project series](#project-series) | How this fits with the other two projects |
+| [1) Final reports](#1-final-reports) | The customer and product reports |
+| [2) Key findings](#2-key-findings) | Results and business insights |
+| [3) Business questions answered](#3-business-questions-answered) | The questions this project answers |
+| [4) The data](#4-the-data) | The three tables used |
+| [5) Analysis techniques](#5-analysis-techniques) | Five analyses and the SQL queries used |
+| [6) Reporting and reusability](#6-reporting-and-reusability) | Who can use these tables and where |
+| [7) Project series](#7-project-series) | How this fits with the other two projects |
 
 ---
-## Final reports
+## 1) Final reports
 
 The last two scripts combine all the analyses into SQL views that analysts can query directly or connect to Power BI or Tableau. Each report is built in three steps: base query, aggregations, final results.
 
@@ -65,7 +65,7 @@ Both reports guard against division by zero, so a customer or product active for
 
 [↑ Back to menu](#quick-navigation)
 
-## Key findings
+## 2) Key findings
 
 - **Seasonality:** December is the strongest month for sales and February the weakest
 - **Yearly trend:** 2013 is the best full year; the 2014 drop is misleading because the data only covers January 2014
@@ -75,7 +75,7 @@ Both reports guard against division by zero, so a customer or product active for
 
 [↑ Back to menu](#quick-navigation)
 
-## Business questions answered
+## 3) Business questions answered
 
 - How are sales, customers and quantities changing over time? Is there seasonality?
 - Is the business growing? How do running totals evolve?
@@ -86,7 +86,7 @@ Both reports guard against division by zero, so a customer or product active for
 
 [↑ Back to menu](#quick-navigation)
 
-## The data
+## 4) The data
 
 Three tables from the warehouse Gold layer <p align="center">
   <img src="https://github.com/danielsnhr/Business-Analytics-Project/blob/main/data_model.png" alt="Data Model">
@@ -100,7 +100,7 @@ Three tables from the warehouse Gold layer <p align="center">
 
 [↑ Back to menu](#quick-navigation)
 
-## Analysis techniques
+## 5) Analysis techniques
 
 | # | Analysis | Business question | SQL used |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Three tables from the warehouse Gold layer <p align="center">
 
 [↑ Back to menu](#quick-navigation)
 
-## Reporting and reusability
+## 6) Reporting and reusability
 
 Both reports are implemented as SQL views in the Gold layer.
 
@@ -125,7 +125,7 @@ They provide a prepared analytical dataset that can be:
 [↑ Back to menu](#quick-navigation)
 
 
-## Project series
+## 7) Project series
 
 1. [SQL Data Warehouse](https://github.com/danielsnhr/data_warehouse): built the data foundation (Bronze, Silver, Gold)
 2. [Exploratory Data Analysis (EDA) with SQL](https://github.com/danielsnhr/EDA): explored and profiled the data
